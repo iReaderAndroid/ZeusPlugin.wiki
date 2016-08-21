@@ -1,3 +1,6 @@
+# 欢迎使用ZeusPlugin
+本项目为[掌阅iReader](http://www.zhangyue.com/jobs)团队推出的`ZeusPlugin`插件框架产品项目，`ZeusPlugin`为插件框架的所有代码，`app`为测试插件与补丁的项目demo，`testplugin`为插件demo, `testhotfix`为补丁`demo`。绝大部分核心代码都在`PluginManger.java`中。`PluginManager`也是入口类，核心方法是`inite`初始化、`loadLastVersionPlugin`加载插件、`reloadInstalledPluginResources`加载插件与补丁的资源、`loadHotfixPluginClassLoader`加载补丁的类。插件与补丁更新的最小单位是`java`类(不局限四大组件)。
+
 ## 插件的定位
 
 提高某些功能的升级率，使功能可以不通过安装新apk版本进行更新，可以实现wifi/移动环境下用户无感知的更新功能。如果电商类的网页，可以通过url告知客户端使用哪个插件并可以指定最低版本，然后客户端发现存在符合的插件就加载使用。如:`http//www.baidu.com/a.php?p=zeusplugin_test&pversion=2`,表示该页面使用`zeusplugin_test`插件，插件的最低版本号为`2`。宿主发现存在符合的插件则加载并将该url传给插件，不存在则进入下载流程，下载完成后即可加载。插件的下发可以通过`push`或者轮训的方式预下载增量更新包，或者进入loading页面同步下载，下载完成后即可加载使用。这时插件就可以是`Fragment`、`View`、`Activity`等等。
