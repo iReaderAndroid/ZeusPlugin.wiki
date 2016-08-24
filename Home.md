@@ -42,3 +42,5 @@
 14. 补丁只在宿主的release包才生效，请在release包中进行测试。
 15. 补丁在`android studio`中开启`instant run`时调试是无效的，如果要生效就得更改代码，具体如何更改请查看`PluginManager.java`。
 
+也可以参考请看下面这篇文章：
+[ZeusPlugin第一个插件](http://www.jianshu.com/p/cd0f48019709)
