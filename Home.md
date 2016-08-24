@@ -40,7 +40,6 @@
 12. 插件与补丁都需要先安装，插件可以任意时刻进行加载，补丁则下次启动由框架加载，不提供实时加载，实时加载之后你的内存中的对象可能就会乱套了。插件与补丁的安装代码如下：`PluginManager.getPlugin(pluginName).install();`
 13. 如果宿主被混淆请打补丁包时使用-applymapping,具体请搜索，在此不做详细介绍。
 14. 补丁只在宿主的release包才生效，请在release包中进行测试。
-15. 补丁在`android studio`中开启`instant run`时调试是无效的，如果要生效就得更改代码，具体如何更改请查看`PluginManager.java`。
 
 也可以参考请看下面这篇文章：
 [ZeusPlugin第一个插件](http://www.jianshu.com/p/cd0f48019709)
