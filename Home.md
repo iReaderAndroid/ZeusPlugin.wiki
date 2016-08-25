@@ -38,8 +38,9 @@
 11. bug fix的补丁需要以`PluginConfig.EXP_PLUG_HOT_FIX_PREFIX`为开头，补丁apk中res文件夹中必须有实际的资源，实在没有就随便写个
     `com.android.internal.util.Predicate`要保留，故意让所有的类中都包含这个类，这个类系统也定义了，所以dalvik虚拟机生成dex的时候会给当前记一个标记，这样补丁才能实现。
 12. 插件与补丁都需要先安装，插件可以任意时刻进行加载，补丁则下次启动由框架加载，不提供实时加载，实时加载之后你的内存中的对象可能就会乱套了。插件与补丁的安装代码如下：`PluginManager.getPlugin(pluginName).install();`
-13. 如果宿主被混淆请打补丁包时使用-applymapping,具体请搜索，在此不做详细介绍。
-14. 补丁只在宿主的release包才生效，请在release包中进行测试。
+13. 补丁有支持的宿主version code，minVersion为支持的最小版本，maxVersion为支持的最大版本，都是包含关系。`如果要生效，这个不能写错！！`
+14. 如果宿主被混淆请打补丁包时请保持补丁内的混淆结果与宿主一致，具体方式可自行搜索。
+15. android 4.4以下的手机中，补丁只在宿主的release包才生效，请在release包中进行测试。
 
 也可以参考请看下面这篇文章：
 [ZeusPlugin第一个插件](http://www.jianshu.com/p/cd0f48019709)
